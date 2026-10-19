@@ -2,8 +2,10 @@ package com.example.project
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import com.example.project.ui.ProfileScreen
 import com.example.project.viewmodel.GitViewModel
 
 
