@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">project</string>
+    <string name="error">Ошибка: %1$s</string>
+    <string name="user_name">\@%1$s</string>
+    <string name="user_not_found">Пользователь не найден</string>
+    <string name="preview_user_name">Иван Иванов</string>
+    <string name="preview_username">ivan_ivanov</string>
+    <string name="preview_error">Нет интернет-соединения</string>
 </resources>
