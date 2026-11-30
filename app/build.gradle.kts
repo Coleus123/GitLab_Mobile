@@ -1,12 +1,15 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
     namespace = "com.example.project"
     compileSdk {
-        version = release(37)
+        version = release(37){
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
@@ -36,6 +39,13 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.compose.navigation)
+    implementation(platform(libs.okhttpBOM))
+    implementation(libs.okhttp.logger)
+    implementation(libs.retrofit)
+    implementation(libs.serialization.json)
+    implementation(libs.retrofit.kotlinx.converter)
+    implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.fragment.ktx)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

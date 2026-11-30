@@ -6,4 +6,17 @@
     <string name="preview_user_name">Иван Иванов</string>
     <string name="preview_username">ivan_ivanov</string>
     <string name="preview_error">Нет интернет-соединения</string>
+
+    <string name="preview_long_project_title">Очень очень очень очень очень очень очень очень длинный заголовок</string>
+    <string name="preview_long_project_subtitle">Очень очень очень очень очень очень очень очень длинный подзаголовок</string>
+    <string name="preview_project_title">Заголовок</string>
+    <string name="preview_project_subtitle">Подзаголовок</string>
+    <string name="projects_not_found">Проекты не найдены</string>
+
+    <string name="project_not_found">Проект не найден</string>
+    <string name="project_visibility">Видимость</string>
+    <string name="project_stars">Звезды</string>
+    <string name="project_recent_activity">Недавняя активность</string>
+    <string name="project_commits">Коммиты</string>
+    <string name="project_actions">Действия</string>
 </resources>
