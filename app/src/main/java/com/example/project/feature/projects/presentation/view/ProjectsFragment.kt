@@ -27,6 +27,7 @@ import com.example.project.R
 import com.example.project.core.BaseFragment
 import com.example.project.feature.projects.data.datasource.remote.FakeProjectsRemoteDataSource
 import com.example.project.feature.projects.data.repositoryimpl.ProjectsRepositoryImpl
+import com.example.project.feature.projects.di.ProjectsDatabaseProvider
 import com.example.project.feature.projects.di.ProjectsViewModelFactory
 import com.example.project.feature.projects.presentation.model.ProjectUiModel
 import com.example.project.feature.projects.presentation.model.ProjectsUiAction
@@ -39,9 +40,14 @@ class ProjectsFragment(
 ) : BaseFragment() {
 
     private val viewModel: ProjectsViewModel by viewModels {
+        val dao = ProjectsDatabaseProvider
+            .get(requireContext())
+            .projectsDao()
+
         ProjectsViewModelFactory(
             ProjectsRepositoryImpl(
-                FakeProjectsRemoteDataSource()
+                remoteDataSource = FakeProjectsRemoteDataSource(),
+                localDataSource = dao,
             )
         )
     }
