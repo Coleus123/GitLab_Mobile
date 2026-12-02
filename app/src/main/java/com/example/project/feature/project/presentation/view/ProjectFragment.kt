@@ -27,21 +27,14 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.project.R
 import com.example.project.core.BaseFragment
-import com.example.project.feature.mergerequests.data.datasource.remote.FakeMergeRequestsRemoteDataSource
-import com.example.project.feature.mergerequests.data.repositoryimpl.MergeRequestsRepositoryImpl
-import com.example.project.feature.mergerequests.di.MergeRequestsViewModelFactory
 import com.example.project.feature.project.data.datasource.remote.FakeProjectRemoteDataSource
 import com.example.project.feature.project.data.repositoryimpl.ProjectRepositoryImpl
-import com.example.project.feature.project.di.ProjectDatabaseFactory
 import com.example.project.feature.project.di.ProjectViewModelFactory
 import com.example.project.feature.project.presentation.model.ProjectStatisticsUiModel
 import com.example.project.feature.project.presentation.model.ProjectUiAction
 import com.example.project.feature.project.presentation.model.ProjectUiEffect
 import com.example.project.feature.project.presentation.model.ProjectUiState
 import com.example.project.feature.project.presentation.viewmodel.ProjectViewModel
-import com.example.project.feature.projects.data.datasource.remote.FakeProjectsRemoteDataSource
-import com.example.project.feature.projects.di.ProjectsDatabaseProvider
-import com.example.project.feature.projects.di.ProjectsViewModelFactory
 import kotlin.getValue
 
 class ProjectFragment(
@@ -53,14 +46,9 @@ class ProjectFragment(
 ) : BaseFragment() {
 
     private val viewModel: ProjectViewModel by viewModels {
-        val dao = ProjectDatabaseFactory
-            .get(requireContext())
-            .projectDao()
-
         ProjectViewModelFactory(
             ProjectRepositoryImpl(
-                remoteDataSource = FakeProjectRemoteDataSource(),
-                localDataSource = dao,
+                FakeProjectRemoteDataSource()
             )
         )
     }
