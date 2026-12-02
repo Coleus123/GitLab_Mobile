@@ -27,6 +27,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.project.R
 import com.example.project.core.BaseFragment
+import com.example.project.feature.project.data.datasource.local.FakeProjectDao
 import com.example.project.feature.project.data.datasource.remote.FakeProjectRemoteDataSource
 import com.example.project.feature.project.data.repositoryimpl.ProjectRepositoryImpl
 import com.example.project.feature.project.di.ProjectViewModelFactory
@@ -48,7 +49,8 @@ class ProjectFragment(
     private val viewModel: ProjectViewModel by viewModels {
         ProjectViewModelFactory(
             ProjectRepositoryImpl(
-                FakeProjectRemoteDataSource()
+                FakeProjectRemoteDataSource(),
+                FakeProjectDao(),
             )
         )
     }

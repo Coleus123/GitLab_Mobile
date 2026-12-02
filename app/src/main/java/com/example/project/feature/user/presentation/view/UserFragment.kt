@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.project.core.BaseFragment
+import com.example.project.feature.user.data.datasource.local.FakeUserDao
 import com.example.project.feature.user.data.datasource.remote.FakeUserRemoteDataSource
 import com.example.project.feature.user.data.repositoryimpl.UserRepositoryImpl
 import com.example.project.feature.user.di.UserViewModelFactory
@@ -34,7 +35,12 @@ import com.example.project.feature.user.presentation.viewmodel.UserViewModel
 class UserFragment(private val userId: Long) : BaseFragment() {
 
     private val viewModel: UserViewModel by viewModels {
-        UserViewModelFactory(UserRepositoryImpl(FakeUserRemoteDataSource()))
+        UserViewModelFactory(
+            UserRepositoryImpl(
+                FakeUserRemoteDataSource(),
+                FakeUserDao(),
+            )
+        )
     }
 
 
