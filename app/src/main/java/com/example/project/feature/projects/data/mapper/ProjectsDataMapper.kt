@@ -4,7 +4,7 @@ import com.example.project.feature.projects.data.model.ProjectDto
 import com.example.project.feature.projects.data.model.local.ProjectDbModel
 import com.example.project.feature.projects.domain.entity.ProjectEntity
 
-fun ProjectDto.toProjectEntity(): ProjectEntity = ProjectEntity(
+fun ProjectDto.toEntity(): ProjectEntity = ProjectEntity(
     id = id,
     name = name,
     description = description,
@@ -18,15 +18,15 @@ fun ProjectEntity.toDbModel(): ProjectDbModel = ProjectDbModel(
     webUrl = webUrl
 )
 
-fun ProjectDbModel.toProjectEntity(): ProjectEntity = ProjectEntity(
+fun ProjectDbModel.toEntity(): ProjectEntity = ProjectEntity(
     id = id,
     name = name,
     description = description,
     webUrl = webUrl
 )
 @JvmName("ProjectDtoToEntities")
-fun List<ProjectDto>.toProjectEntities(): List<ProjectEntity> =
-    map { it.toProjectEntity() }
+fun List<ProjectDto>.toEntities(): List<ProjectEntity> =
+    map { it.toEntity() }
 
 
 
@@ -35,5 +35,5 @@ fun List<ProjectEntity>.toDbModels(): List<ProjectDbModel> =
 
 
 @JvmName("ProjectDbModelToEntities")
-fun List<ProjectDbModel>.toProjectEntities(): List<ProjectEntity> =
-    map { it.toProjectEntity() }
+fun List<ProjectDbModel>.toEntities(): List<ProjectEntity> =
+    map { it.toEntity() }

@@ -13,8 +13,13 @@ class ProjectRepositoryImpl(
 ) : ProjectRepository {
 
     override suspend fun getProject(projectId: Long): ProjectEntity {
-        val project = remoteDataSource.getProject(projectId).toEntity()
-        localDataSource.insertProject(project.toDbModel())
-        return project
+        val project = localDataSource.getProjectById(projectId)
+        return project?.let {
+            it.toEntity()
+        } ?: run {
+            val remoteProject = remoteDataSource.getProject(projectId).toEntity()
+            localDataSource.insertProject(remoteProject.toDbModel())
+            remoteProject
+        }
     }
 }
