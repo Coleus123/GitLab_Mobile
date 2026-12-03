@@ -4,7 +4,7 @@ import com.example.project.feature.mergerequests.data.model.local.MergeRequestDb
 
 class FakeMergeRequestsDao: MergeRequestDao {
     private val data = mutableListOf<MergeRequestDbModel>()
-    override suspend fun getMergeRequests(id: Long): List<MergeRequestDbModel> {
+    override suspend fun getMergeRequests(): List<MergeRequestDbModel> {
         return listOf(
             MergeRequestDbModel(
                 id = 1,
