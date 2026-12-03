@@ -9,7 +9,7 @@ import com.example.project.feature.mergerequests.data.model.local.MergeRequestDb
 @Dao
 interface MergeRequestDao {
     @Query("SELECT * FROM merge_requests")
-    suspend fun getMergeRequests(id: Long): List<MergeRequestDbModel>
+    suspend fun getMergeRequests(): List<MergeRequestDbModel>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMergeRequests(requests: List<MergeRequestDbModel>)

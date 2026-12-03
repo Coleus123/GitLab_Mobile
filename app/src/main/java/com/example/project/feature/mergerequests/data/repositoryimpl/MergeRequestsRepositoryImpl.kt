@@ -13,7 +13,7 @@ class MergeRequestsRepositoryImpl(
     private val localDataSource: MergeRequestDao
 ) : MergeRequestsRepository {
     override suspend fun getMergeRequests(projectId: Long): List<MergeRequestEntity> {
-        val localMergeRequests = localDataSource.getMergeRequests(projectId)
+        val localMergeRequests = localDataSource.getMergeRequests()
         if (localMergeRequests.isNotEmpty()) {
             return localMergeRequests.toEntities()
         }
