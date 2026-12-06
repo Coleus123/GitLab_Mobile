@@ -1,5 +1,7 @@
 package com.example.project.feature.projects.presentation.view
 
+import android.content.Context
+import android.os.Bundle
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -24,28 +26,28 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.project.R
+import com.example.project.app.App
 import com.example.project.core.BaseFragment
-import com.example.project.feature.projects.data.datasource.local.FakeProjecsDao
-import com.example.project.feature.projects.data.datasource.remote.FakeProjectsRemoteDataSource
-import com.example.project.feature.projects.data.repositoryimpl.ProjectsRepositoryImpl
 import com.example.project.feature.projects.di.ProjectsViewModelFactory
 import com.example.project.feature.projects.presentation.model.ProjectUiModel
 import com.example.project.feature.projects.presentation.model.ProjectsUiAction
 import com.example.project.feature.projects.presentation.model.ProjectsUiEffect
 import com.example.project.feature.projects.presentation.model.ProjectsUiState
 import com.example.project.feature.projects.presentation.viewmodel.ProjectsViewModel
+import javax.inject.Inject
 
 class ProjectsFragment(
     private val onNavigateToProject: (Long) -> Unit
 ) : BaseFragment() {
 
-    private val viewModel: ProjectsViewModel by viewModels {
-        ProjectsViewModelFactory(
-            ProjectsRepositoryImpl(
-                FakeProjectsRemoteDataSource(),
-                FakeProjecsDao(),
-            )
-        )
+    @Inject
+    lateinit var viewModelFactory: ProjectsViewModelFactory
+
+    private val viewModel: ProjectsViewModel by viewModels { viewModelFactory }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        (requireActivity().application as App).projectsComponent.inject(this)
     }
 
     @Composable

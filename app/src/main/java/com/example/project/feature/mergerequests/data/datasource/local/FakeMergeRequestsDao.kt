@@ -1,8 +1,9 @@
 package com.example.project.feature.mergerequests.data.datasource.local
 
 import com.example.project.feature.mergerequests.data.model.local.MergeRequestDbModel
+import javax.inject.Inject
 
-class FakeMergeRequestsDao: MergeRequestDao {
+class FakeMergeRequestsDao @Inject constructor() : MergeRequestDao {
     private val data = mutableListOf<MergeRequestDbModel>()
     override suspend fun getMergeRequests(): List<MergeRequestDbModel> {
         return listOf(

@@ -1,5 +1,7 @@
 package com.example.project.feature.user.presentation.view
 
+import android.content.Context
+import android.os.Bundle
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.project.app.App
 import com.example.project.core.BaseFragment
 import com.example.project.feature.user.data.datasource.local.FakeUserDao
 import com.example.project.feature.user.data.datasource.remote.FakeUserRemoteDataSource
@@ -31,18 +34,19 @@ import com.example.project.feature.user.di.UserViewModelFactory
 import com.example.project.feature.user.presentation.model.UserUiAction
 import com.example.project.feature.user.presentation.model.UserUiState
 import com.example.project.feature.user.presentation.viewmodel.UserViewModel
+import javax.inject.Inject
 
 class UserFragment(private val userId: Long) : BaseFragment() {
 
-    private val viewModel: UserViewModel by viewModels {
-        UserViewModelFactory(
-            UserRepositoryImpl(
-                FakeUserRemoteDataSource(),
-                FakeUserDao(),
-            )
-        )
-    }
+    @Inject
+    lateinit var viewModelFactory: UserViewModelFactory
 
+    private val viewModel: UserViewModel by viewModels { viewModelFactory }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        (requireActivity().application as App).userComponent.inject(this)
+    }
 
     @Composable
     override fun Content() {

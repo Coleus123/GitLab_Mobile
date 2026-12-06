@@ -6,8 +6,9 @@ import com.example.project.feature.projects.data.mapper.toDbModels
 import com.example.project.feature.projects.data.mapper.toEntities
 import com.example.project.feature.projects.domain.entity.ProjectEntity
 import com.example.project.feature.projects.domain.repository.ProjectsRepository
+import javax.inject.Inject
 
-class ProjectsRepositoryImpl(
+class ProjectsRepositoryImpl @Inject constructor(
     private val remoteDataSource: ProjectsRemoteDataSource,
     private val localDataSource: ProjectsDao
 ) : ProjectsRepository {

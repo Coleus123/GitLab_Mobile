@@ -2,8 +2,9 @@ package com.example.project.feature.project.data.datasource.remote
 import com.example.project.core.network.simulateNetwork
 import com.example.project.feature.project.data.model.ProjectDto
 import com.example.project.feature.project.data.model.ProjectStatisticsDto
+import javax.inject.Inject
 
-class FakeProjectRemoteDataSource : ProjectRemoteDataSource {
+class FakeProjectRemoteDataSource @Inject constructor() : ProjectRemoteDataSource {
 
     override suspend fun getProject(id: Long): ProjectDto {
         simulateNetwork()

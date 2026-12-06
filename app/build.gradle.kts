@@ -12,7 +12,11 @@ android {
             minorApiLevel = 1
         }
     }
-
+    sourceSets{
+        getByName("debug"){
+            java.directories.add("build/generated/ksp/debug/java")
+        }
+    }
     defaultConfig {
         applicationId = "com.example.project"
         minSdk = 24
@@ -40,6 +44,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.dagger)
+    ksp(libs.dagger.compiler)
     ksp(libs.room.compiler)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)

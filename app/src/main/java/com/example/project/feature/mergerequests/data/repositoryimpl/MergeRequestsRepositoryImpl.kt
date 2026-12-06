@@ -6,9 +6,9 @@ import com.example.project.feature.mergerequests.data.mapper.toDbModels
 import com.example.project.feature.mergerequests.data.mapper.toEntities
 import com.example.project.feature.mergerequests.domain.entity.MergeRequestEntity
 import com.example.project.feature.mergerequests.domain.repository.MergeRequestsRepository
-import com.example.project.feature.projects.data.mapper.toDbModels
+import javax.inject.Inject
 
-class MergeRequestsRepositoryImpl(
+class MergeRequestsRepositoryImpl @Inject constructor(
     private val remoteDataSource: MergeRequestsRemoteDataSource,
     private val localDataSource: MergeRequestDao
 ) : MergeRequestsRepository {

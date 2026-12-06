@@ -17,8 +17,11 @@ kotlinxConverter = "1.0.0"
 composeNavigation = "2.10.2"
 room = "2.8.4"
 ksp = "2.2.10-2.0.2"
+dagger = "2.60.1"
 
 [libraries]
+dagger = { module = "com.google.dagger:dagger", version.ref = "dagger" }
+dagger-compiler = { module = "com.google.dagger:dagger-compiler", version.ref = "dagger" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
