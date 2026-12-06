@@ -2,8 +2,9 @@ package com.example.project.feature.mergerequests.data.datasource.remote
 
 import com.example.project.core.network.simulateNetwork
 import com.example.project.feature.mergerequests.data.model.MergeRequestDto
+import javax.inject.Inject
 
-class FakeMergeRequestsRemoteDataSource : MergeRequestsRemoteDataSource {
+class FakeMergeRequestsRemoteDataSource @Inject constructor() : MergeRequestsRemoteDataSource {
     override suspend fun getMergeRequests(projectId: Long): List<MergeRequestDto> {
         simulateNetwork()
         return listOf(
