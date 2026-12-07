@@ -1,7 +1,6 @@
 package com.example.project.feature.mergerequests.presentation.view
 
 import android.content.Context
-import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,7 +23,11 @@ class MergeRequestsFragment(private val projecId: Long) : BaseFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        (requireActivity().application as App).mergeRequestsComponent.inject(this)
+        val appComponent = requireNotNull((requireActivity().application as App).appComponent)
+        appComponent.mergeRequestsComponent()
+            .create()
+            .inject(this)
+
     }
     @Composable
     override fun Content() {
