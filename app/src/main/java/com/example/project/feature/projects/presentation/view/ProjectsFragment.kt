@@ -1,7 +1,6 @@
 package com.example.project.feature.projects.presentation.view
 
 import android.content.Context
-import android.os.Bundle
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,8 +8,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
@@ -47,7 +46,10 @@ class ProjectsFragment(
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        (requireActivity().application as App).projectsComponent.inject(this)
+        val appComponent = requireNotNull((requireActivity().application as App).appComponent)
+        appComponent.projectsComponent()
+            .create()
+            .inject(this)
     }
 
     @Composable

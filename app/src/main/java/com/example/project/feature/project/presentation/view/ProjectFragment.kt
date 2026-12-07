@@ -1,7 +1,6 @@
 package com.example.project.feature.project.presentation.view
 
 import android.content.Context
-import android.os.Bundle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,9 +29,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.project.R
 import com.example.project.app.App
 import com.example.project.core.BaseFragment
-import com.example.project.feature.project.data.datasource.local.FakeProjectDao
-import com.example.project.feature.project.data.datasource.remote.FakeProjectRemoteDataSource
-import com.example.project.feature.project.data.repositoryimpl.ProjectRepositoryImpl
 import com.example.project.feature.project.di.ProjectViewModelFactory
 import com.example.project.feature.project.presentation.model.ProjectStatisticsUiModel
 import com.example.project.feature.project.presentation.model.ProjectUiAction
@@ -40,7 +36,6 @@ import com.example.project.feature.project.presentation.model.ProjectUiEffect
 import com.example.project.feature.project.presentation.model.ProjectUiState
 import com.example.project.feature.project.presentation.viewmodel.ProjectViewModel
 import javax.inject.Inject
-import kotlin.getValue
 
 class ProjectFragment(
     private val projectId: Long,
@@ -57,7 +52,10 @@ class ProjectFragment(
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        (requireActivity().application as App).projectComponent.inject(this)
+        val appComponent = requireNotNull((requireActivity().application as App).appComponent)
+        appComponent.projectComponent()
+            .create()
+            .inject(this)
     }
 
     @Composable

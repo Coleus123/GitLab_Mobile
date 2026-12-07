@@ -1,9 +1,14 @@
 package com.example.project.feature.projects.di
 
 import com.example.project.feature.projects.presentation.view.ProjectsFragment
-import dagger.Component
+import dagger.Subcomponent
 
-@Component(modules = [ProjectsModule::class])
+@Subcomponent(modules = [ProjectsModule::class])
 interface ProjectsComponent {
     fun inject(projectsFragment: ProjectsFragment)
+
+    @Subcomponent.Factory
+    interface Factory {
+        fun create(): ProjectsComponent
+    }
 }
