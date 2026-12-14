@@ -26,6 +26,9 @@ class ProjectsViewModel @Inject constructor(private val repository: ProjectsRepo
     }
 
     private fun loadProjects() {
+        if(state.value.isLoading || state.value.projects.isNotEmpty()){
+            return
+        }
         launch(
             onError = {
                 val errorMessage = "Не удалось загрузить проекты"

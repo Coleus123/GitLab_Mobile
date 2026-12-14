@@ -1,6 +1,8 @@
 package com.example.project.feature.mergerequest.presentation.view
 
 import android.content.Context
+import android.os.Bundle
+import android.view.View
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,41 +51,37 @@ class MergeRequestFragment : BaseFragment() {
 
     @Inject
     lateinit var viewModelFactory: ViewModelFactory
-
-    private var mergeRequestIid: Long? = null
-    private var projectId: Long? = null
     private val viewModel: MergeRequestViewModel by viewModels { viewModelFactory }
-
+    private var projectId: Long? = null
+    private var mergeRequestIid: Long? = null
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsStateWithLifecycle()
-
         LaunchedEffect(projectId, mergeRequestIid) {
-            val pid = projectId ?: return@LaunchedEffect
-            val iid = mergeRequestIid ?: return@LaunchedEffect
             viewModel.onAction(
                 MergeRequestUiAction.LoadMergeRequest(
-                    projectId = pid,
-                    mergeRequestIid = iid,
+                    projectId = requireNotNull(projectId),
+                    mergeRequestIid = requireNotNull(mergeRequestIid),
                 )
             )
         }
-
         MergeRequestScreen(state = state)
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val route = findNavController()
+            .getBackStackEntry<AppRoutes.MergeRequest>()
+            .toRoute<AppRoutes.MergeRequest>()
+        projectId = route.projectId
+        mergeRequestIid = route.mergeRequestIid
+    }
     override fun onAttach(context: Context) {
         super.onAttach(context)
         requireNotNull((requireActivity().application as App).appComponent)
             .mergeRequestComponent()
             .create()
             .inject(this)
-
-        val mergeRequestRoute = findNavController()
-            .getBackStackEntry<AppRoutes.MergeRequest>()
-            .toRoute<AppRoutes.MergeRequest>()
-        mergeRequestIid = mergeRequestRoute.mergeRequestIid
-        projectId = mergeRequestRoute.projectId
     }
 }
 

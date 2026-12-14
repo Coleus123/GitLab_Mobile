@@ -1,6 +1,8 @@
 package com.example.project.feature.mergerequests.presentation.view
 
 import android.content.Context
+import android.os.Bundle
+import android.view.View
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -49,6 +51,9 @@ class MergeRequestsFragment: BaseFragment() {
         appComponent.mergeRequestsComponent()
             .create()
             .inject(this)
+    }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         projectId = findNavController()
             .getBackStackEntry<AppRoutes.MergeRequests>()
             .toRoute<AppRoutes.MergeRequests>()
@@ -57,11 +62,9 @@ class MergeRequestsFragment: BaseFragment() {
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsStateWithLifecycle()
-
         LaunchedEffect(projectId) {
             viewModel.onAction(MergeRequestsUiAction.LoadMergeRequests(projectId))
         }
-
         LaunchedEffect(state.effect) {
             when (val effect = state.effect) {
                 is MergeRequestsEffect.NavigateToMergeRequest -> {

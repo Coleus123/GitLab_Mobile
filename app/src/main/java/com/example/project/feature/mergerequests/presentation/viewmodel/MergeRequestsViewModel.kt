@@ -29,6 +29,9 @@ class MergeRequestsViewModel @Inject constructor(
     }
 
     private fun loadMergeRequests(projectId: Long?) {
+        if (state.value.isLoading || state.value.mergeRequests.isNotEmpty()) {
+            return
+        }
         launch(
             onError = { throwable ->
                 val message = "Не удалось загрузить merge requests"
