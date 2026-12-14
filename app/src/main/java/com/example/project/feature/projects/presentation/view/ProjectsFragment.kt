@@ -25,10 +25,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.fragment.findNavController
 import com.example.project.R
 import com.example.project.app.navigation.AppRoutes
-import com.example.project.app.ui.App
+import com.example.project.app.ui.MainActivity
 import com.example.project.core.di.viewmodel.ViewModelFactory
 import com.example.project.core.presentation.BaseFragment
 import com.example.project.feature.projects.presentation.model.ProjectUiModel
@@ -47,8 +46,8 @@ class ProjectsFragment : BaseFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        val appComponent = requireNotNull((requireActivity().application as App).appComponent)
-        appComponent.projectsComponent()
+        requireNotNull((requireActivity() as MainActivity).activityComponent)
+            .projectsComponent()
             .create()
             .inject(this)
     }
@@ -64,7 +63,7 @@ class ProjectsFragment : BaseFragment() {
         LaunchedEffect(state.effect) {
             when (val effect = state.effect) {
                 is ProjectsUiEffect.NavigateToProject -> {
-                    findNavController().navigate(AppRoutes.Project(effect.projectId))
+                    appNavigator.navigate(AppRoutes.Main.project(effect.projectId))
                     viewModel.onAction(ProjectsUiAction.EffectHandled)
                 }
 

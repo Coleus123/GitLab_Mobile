@@ -1,8 +1,6 @@
 package com.example.project.feature.mergerequests.presentation.view
 
 import android.content.Context
-import android.os.Bundle
-import android.view.View
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,11 +23,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.fragment.findNavController
-import androidx.navigation.toRoute
 import com.example.project.R
 import com.example.project.app.navigation.AppRoutes
-import com.example.project.app.ui.App
+import com.example.project.app.ui.MainActivity
 import com.example.project.core.di.viewmodel.ViewModelFactory
 import com.example.project.core.presentation.BaseFragment
 import com.example.project.feature.mergerequests.presentation.model.MergeRequestUiModel
@@ -39,26 +35,24 @@ import com.example.project.feature.mergerequests.presentation.model.MergeRequest
 import com.example.project.feature.mergerequests.presentation.viewmodel.MergeRequestsViewModel
 import javax.inject.Inject
 
-class MergeRequestsFragment: BaseFragment() {
+class MergeRequestsFragment : BaseFragment() {
 
     @Inject
     lateinit var viewModelFactory: ViewModelFactory
     private val viewModel: MergeRequestsViewModel by viewModels { viewModelFactory }
-    private var projectId : Long? = null
+    private val projectId: Long? by lazy {
+        arguments?.takeIf { it.containsKey(AppRoutes.PROJECT_ID) }
+            ?.getLong(AppRoutes.PROJECT_ID)
+    }
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        val appComponent = requireNotNull((requireActivity().application as App).appComponent)
-        appComponent.mergeRequestsComponent()
+        requireNotNull((requireActivity() as MainActivity).activityComponent)
+            .mergeRequestsComponent()
             .create()
             .inject(this)
     }
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        projectId = findNavController()
-            .getBackStackEntry<AppRoutes.MergeRequests>()
-            .toRoute<AppRoutes.MergeRequests>()
-            .projectId
-    }
+
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsStateWithLifecycle()
@@ -68,13 +62,14 @@ class MergeRequestsFragment: BaseFragment() {
         LaunchedEffect(state.effect) {
             when (val effect = state.effect) {
                 is MergeRequestsEffect.NavigateToMergeRequest -> {
-                    findNavController().navigate(
-                        AppRoutes.MergeRequest(
+                    appNavigator.navigate(
+                        AppRoutes.Main.mergeRequest(
                             projectId = effect.projectId,
                             mergeRequestIid = effect.mergeRequestIid,
                         )
                     )
                 }
+
                 null -> return@LaunchedEffect
             }
             viewModel.onAction(MergeRequestsUiAction.EffectHandled)

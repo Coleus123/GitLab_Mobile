@@ -38,7 +38,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.SubcomposeAsyncImage
 import com.example.project.R
-import com.example.project.app.ui.App
+import com.example.project.app.ui.MainActivity
 import com.example.project.core.di.viewmodel.ViewModelFactory
 import com.example.project.core.presentation.BaseFragment
 import com.example.project.feature.user.presentation.model.UserUiAction
@@ -56,8 +56,8 @@ class UserFragment : BaseFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        val appComponent = requireNotNull((requireActivity().application as App).appComponent)
-        appComponent.userComponent()
+        requireNotNull((requireActivity() as MainActivity).activityComponent)
+            .userComponent()
             .create()
             .inject(this)
     }

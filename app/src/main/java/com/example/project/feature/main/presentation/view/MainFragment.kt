@@ -22,10 +22,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.fragment.findNavController
 import com.example.project.R
 import com.example.project.app.navigation.AppRoutes
-import com.example.project.app.ui.App
+import com.example.project.app.ui.MainActivity
 import com.example.project.core.di.viewmodel.ViewModelFactory
 import com.example.project.core.presentation.BaseFragment
 import com.example.project.feature.main.presentation.model.MainUiAction
@@ -40,7 +39,7 @@ class MainFragment : BaseFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        requireNotNull((requireActivity().application as App).appComponent)
+        requireNotNull((requireActivity() as MainActivity).activityComponent)
             .mainComponent()
             .create()
             .inject(this)
@@ -51,15 +50,15 @@ class MainFragment : BaseFragment() {
         val state by viewModel.state.collectAsStateWithLifecycle()
 
         LaunchedEffect(state.effect) {
-            when (state.effect) {
+            when (val effect = state.effect) {
                 is MainUiEffect.NavigateToProjects -> {
-                    findNavController().navigate(AppRoutes.Projects)
+                    appNavigator.navigate(AppRoutes.Main.projects())
                 }
                 is MainUiEffect.NavigateToProfile -> {
-                    findNavController().navigate(AppRoutes.User)
+                    appNavigator.navigate(AppRoutes.Main.user())
                 }
                 is MainUiEffect.NavigateToMergeRequests -> {
-                    findNavController().navigate(AppRoutes.MergeRequests())
+                    appNavigator.navigate(AppRoutes.Main.mergeRequests())
                 }
                 null -> return@LaunchedEffect
             }
