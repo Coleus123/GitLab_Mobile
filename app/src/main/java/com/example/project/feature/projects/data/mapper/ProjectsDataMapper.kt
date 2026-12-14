@@ -1,7 +1,7 @@
 package com.example.project.feature.projects.data.mapper
 
-import com.example.project.feature.projects.data.model.ProjectDto
 import com.example.project.feature.projects.data.model.local.ProjectDbModel
+import com.example.project.feature.projects.data.model.remote.ProjectDto
 import com.example.project.feature.projects.domain.entity.ProjectEntity
 
 fun ProjectDto.toEntity(): ProjectEntity = ProjectEntity(

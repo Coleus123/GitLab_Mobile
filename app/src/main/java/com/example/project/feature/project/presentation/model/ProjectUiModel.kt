@@ -1,7 +1,7 @@
 package com.example.project.feature.project.presentation.model
 
-import com.example.project.core.UiAction
-import com.example.project.core.UiState
+import com.example.project.core.presentation.UiAction
+import com.example.project.core.presentation.UiState
 
 
 data class ProjectUiState(
@@ -23,16 +23,10 @@ data class ProjectStatisticsUiModel(
 
 sealed interface ProjectUiAction : UiAction {
     data class LoadProject(val projectId : Long) : ProjectUiAction
-    data object OnFilesClicked : ProjectUiAction
     data object OnMergeRequestsClicked : ProjectUiAction
-    data object OnIssuesClicked : ProjectUiAction
-    data object OnPipelinesClicked : ProjectUiAction
     data object EffectHandled : ProjectUiAction
 }
 
 sealed interface ProjectUiEffect {
-    data object NavigateToFiles : ProjectUiEffect
     data object NavigateToMergeRequests : ProjectUiEffect
-    data object NavigateToIssues : ProjectUiEffect
-    data object NavigateToPipelines : ProjectUiEffect
 }

@@ -1,7 +1,7 @@
 package com.example.project.feature.mergerequests.presentation.model
 
-import com.example.project.core.UiAction
-import com.example.project.core.UiState
+import com.example.project.core.presentation.UiAction
+import com.example.project.core.presentation.UiState
 
 
 data class MergeRequestsUiState(
@@ -12,9 +12,17 @@ data class MergeRequestsUiState(
 ) : UiState
 
 sealed interface MergeRequestsUiAction : UiAction {
-    object NavigateToMergeRequest : MergeRequestsUiAction
+    data class LoadMergeRequests(val projectId : Long?) : MergeRequestsUiAction
+    data class OnMergeRequestClicked(
+        val projectId: Long,
+        val mergeRequestIid: Long,
+    ) : MergeRequestsUiAction
+    data object EffectHandled : MergeRequestsUiAction
 }
 
 sealed interface MergeRequestsEffect{
-    data object NavigateToMergeRequest : MergeRequestsEffect
+    data class NavigateToMergeRequest(
+        val projectId: Long,
+        val mergeRequestIid: Long,
+    ) : MergeRequestsEffect
 }

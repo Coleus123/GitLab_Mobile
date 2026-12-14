@@ -1,8 +1,8 @@
 package com.example.project.feature.projects.presentation.viewmodel
 
 import android.util.Log
-import com.example.project.core.BaseViewModel
-import com.example.project.core.launch
+import com.example.project.core.presentation.BaseViewModel
+import com.example.project.core.presentation.launch
 import com.example.project.feature.projects.domain.repository.ProjectsRepository
 import com.example.project.feature.projects.presentation.mapper.toUiModels
 import com.example.project.feature.projects.presentation.model.ProjectUiModel
@@ -13,8 +13,9 @@ import com.example.project.feature.projects.presentation.model.ProjectsReducer.l
 import com.example.project.feature.projects.presentation.model.ProjectsReducer.navigateToProject
 import com.example.project.feature.projects.presentation.model.ProjectsUiAction
 import com.example.project.feature.projects.presentation.model.ProjectsUiState
+import javax.inject.Inject
 
-class ProjectsViewModel(private val repository: ProjectsRepository) :
+class ProjectsViewModel @Inject constructor(private val repository: ProjectsRepository) :
     BaseViewModel<ProjectsUiState, ProjectsUiAction>(ProjectsUiState()) {
     override fun onAction(action: ProjectsUiAction) {
         when (action) {

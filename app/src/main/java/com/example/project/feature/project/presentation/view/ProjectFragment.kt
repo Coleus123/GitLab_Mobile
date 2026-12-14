@@ -26,10 +26,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.toRoute
 import com.example.project.R
-import com.example.project.app.App
-import com.example.project.core.BaseFragment
-import com.example.project.feature.project.di.ProjectViewModelFactory
+import com.example.project.app.navigation.AppRoutes
+import com.example.project.app.ui.App
+import com.example.project.core.di.viewmodel.ViewModelFactory
+import com.example.project.core.presentation.BaseFragment
 import com.example.project.feature.project.presentation.model.ProjectStatisticsUiModel
 import com.example.project.feature.project.presentation.model.ProjectUiAction
 import com.example.project.feature.project.presentation.model.ProjectUiEffect
@@ -37,46 +40,46 @@ import com.example.project.feature.project.presentation.model.ProjectUiState
 import com.example.project.feature.project.presentation.viewmodel.ProjectViewModel
 import javax.inject.Inject
 
-class ProjectFragment(
-    private val projectId: Long,
-    private val onNavigateToFiles: () -> Unit,
-    private val onNavigateToMergeRequests: () -> Unit,
-    private val onNavigateToIssues: () -> Unit,
-    private val onNavigateToPipelines: () -> Unit,
-) : BaseFragment() {
+
+class ProjectFragment : BaseFragment() {
 
     @Inject
-    lateinit var viewModelFactory: ProjectViewModelFactory
+    lateinit var viewModelFactory: ViewModelFactory
 
     private val viewModel: ProjectViewModel by viewModels { viewModelFactory }
 
+    private var projectId : Long? = null
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        val appComponent = requireNotNull((requireActivity().application as App).appComponent)
-        appComponent.projectComponent()
+        requireNotNull((requireActivity().application as App).appComponent)
+            .projectComponent()
             .create()
             .inject(this)
+        projectId = findNavController()
+            .getBackStackEntry<AppRoutes.Project>()
+            .toRoute<AppRoutes.Project>()
+            .projectId
     }
-
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsStateWithLifecycle()
-
         LaunchedEffect(projectId) {
-            viewModel.onAction(ProjectUiAction.LoadProject(projectId))
+            when (val id = projectId) {
+                null -> return@LaunchedEffect
+                else -> viewModel.onAction(ProjectUiAction.LoadProject(id))
+            }
         }
 
         LaunchedEffect(state.effect) {
             when (state.effect) {
-                ProjectUiEffect.NavigateToFiles -> onNavigateToFiles()
-                ProjectUiEffect.NavigateToMergeRequests -> onNavigateToMergeRequests()
-                ProjectUiEffect.NavigateToIssues -> onNavigateToIssues()
-                ProjectUiEffect.NavigateToPipelines -> onNavigateToPipelines()
+                ProjectUiEffect.NavigateToMergeRequests -> {
+                    findNavController().navigate(AppRoutes.MergeRequests(projectId))
+                }
                 null -> return@LaunchedEffect
             }
             viewModel.onAction(ProjectUiAction.EffectHandled)
         }
-
         ProjectScreen(state = state, onAction = viewModel::onAction)
     }
 }
@@ -93,13 +96,11 @@ private fun ProjectScreen(
                     CircularProgressIndicator()
                 }
             }
-
             !state.error.isNullOrBlank() -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(stringResource(R.string.error, state.error))
                 }
             }
-
             state.name.isNotEmpty() -> {
                 ProjectContent(state = state, onAction = onAction)
             }
@@ -129,7 +130,6 @@ private fun ProjectContent(
                 style = MaterialTheme.typography.headlineSmall
             )
         }
-
         if (state.pathWithNamespace.isNotEmpty()) {
             item {
                 Text(
@@ -139,7 +139,6 @@ private fun ProjectContent(
                 )
             }
         }
-
         if (!state.description.isNullOrBlank()) {
             item {
                 Text(
@@ -148,7 +147,6 @@ private fun ProjectContent(
                 )
             }
         }
-
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 if (!state.visibility.isNullOrBlank()) {
@@ -157,26 +155,23 @@ private fun ProjectContent(
                         value = state.visibility,
                     )
                 }
-                LabeledValue(label = "Stars", value = state.starCount.toString())
+                LabeledValue(label = stringResource(R.string.project_stars), value = state.starCount.toString())
             }
         }
-
         if (!state.lastActivityAt.isNullOrBlank()) {
             item {
-                LabeledValue(label = "Last activity", value = state.lastActivityAt)
+                LabeledValue(label = stringResource(R.string.project_last_activity), value = state.lastActivityAt)
             }
         }
-
         state.statistics?.let { stats ->
             item {
-                LabeledValue(label = "Commits", value = stats.commitCount.toString())
+                LabeledValue(label = stringResource(R.string.project_commits), value = stats.commitCount.toString())
             }
         }
-
         item {
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Actions",
+                text = stringResource(R.string.project_actions),
                 style = MaterialTheme.typography.titleMedium
             )
         }
@@ -185,23 +180,8 @@ private fun ProjectContent(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     modifier = Modifier.fillMaxWidth(),
-                    onClick = { onAction(ProjectUiAction.OnFilesClicked) }
-                ) { Text("Files") }
-
-                Button(
-                    modifier = Modifier.fillMaxWidth(),
                     onClick = { onAction(ProjectUiAction.OnMergeRequestsClicked) }
-                ) { Text("Merge requests") }
-
-                Button(
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = { onAction(ProjectUiAction.OnIssuesClicked) }
-                ) { Text("Issues") }
-
-                Button(
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = { onAction(ProjectUiAction.OnPipelinesClicked) }
-                ) { Text("Pipelines") }
+                ) { Text(stringResource(R.string.merge_requests)) }
             }
         }
     }
@@ -227,13 +207,15 @@ private fun LabeledValue(label: String, value: String) {
 private fun ProjectScreenPreview() {
     ProjectScreen(
         state = ProjectUiState(
-            name = "My Project",
-            pathWithNamespace = "user/my-project",
-            description = "Demo",
-            visibility = "public",
-            starCount = 42,
-            lastActivityAt = "2026-11-29",
-            statistics = ProjectStatisticsUiModel(commitCount = 128),
+            name = stringResource(R.string.preview_project_title),
+            pathWithNamespace = stringResource(R.string.preview_path_with_namespace),
+            description = stringResource(R.string.preview_description),
+            visibility = stringResource(R.string.preview_visibility),
+            starCount = stringResource(R.string.preview_star_count).toInt(),
+            lastActivityAt = stringResource(R.string.preview_date),
+            statistics = ProjectStatisticsUiModel(
+                commitCount = stringResource(R.string.preview_commit_count).toInt()
+            ),
         )
     )
 }

@@ -8,6 +8,6 @@ import androidx.room.PrimaryKey
 data class ProjectDbModel(
     @PrimaryKey val id: Long,
     val name: String,
-    val description: String,
+    val description: String?,
     @ColumnInfo("web_url") val webUrl: String
 )

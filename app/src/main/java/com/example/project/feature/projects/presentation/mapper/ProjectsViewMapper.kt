@@ -6,7 +6,7 @@ import com.example.project.feature.projects.presentation.model.ProjectUiModel
 fun ProjectEntity.toUiModel(): ProjectUiModel = ProjectUiModel(
     id = id,
     title = name,
-    subtitle = description,
+    description = description,
 )
 
 fun List<ProjectEntity>.toUiModels(): List<ProjectUiModel> =

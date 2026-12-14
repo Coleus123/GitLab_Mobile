@@ -23,7 +23,6 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -44,6 +43,10 @@ android {
 }
 
 dependencies {
+    implementation(libs.coil.network.okhttp)
+    implementation(libs.coil.compose)
+    implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
     ksp(libs.room.compiler)

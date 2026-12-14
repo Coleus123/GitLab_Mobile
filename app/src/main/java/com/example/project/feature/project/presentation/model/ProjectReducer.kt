@@ -16,15 +16,12 @@ object ProjectReducer {
             visibility = project.visibility,
             starCount = project.starCount,
             lastActivityAt = project.lastActivityAt,
+            isLoading = false
         )
 
     fun ProjectUiState.failed(error: String) =
         copy(error = error)
 
     fun ProjectUiState.effectHandled() = copy(effect = null)
-
-    fun ProjectUiState.navigateToFiles() = copy(effect = ProjectUiEffect.NavigateToFiles)
     fun ProjectUiState.navigateToMergeRequests() = copy(effect = ProjectUiEffect.NavigateToMergeRequests)
-    fun ProjectUiState.navigateToIssues() = copy(effect = ProjectUiEffect.NavigateToIssues)
-    fun ProjectUiState.navigateToPipelines() = copy(effect = ProjectUiEffect.NavigateToPipelines)
 }

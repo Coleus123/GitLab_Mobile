@@ -7,7 +7,7 @@ import androidx.room.Query
 import com.example.project.feature.mergerequests.data.model.local.MergeRequestDbModel
 
 @Dao
-interface MergeRequestDao {
+interface MergeRequestsDao {
     @Query("SELECT * FROM merge_requests")
     suspend fun getMergeRequests(): List<MergeRequestDbModel>
 
