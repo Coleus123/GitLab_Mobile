@@ -11,6 +11,7 @@ import com.example.project.feature.mergerequest.di.MergeRequestComponent
 import com.example.project.feature.mergerequests.di.MergeRequestsComponent
 import com.example.project.feature.project.di.ProjectComponent
 import com.example.project.feature.projects.di.ProjectsComponent
+import com.example.project.feature.startup.di.StartupComponent
 import com.example.project.feature.user.di.UserComponent
 import dagger.BindsInstance
 import dagger.Component
@@ -27,6 +28,7 @@ annotation class AppScope
     NetworkBindsModule::class
 ])
 interface AppComponent {
+    fun startupComponent(): StartupComponent.Factory
     fun apiConfigRepository(): ApiConfigRepository
     fun apiProvider(): ApiProvider
     fun mergeRequestsComponent(): MergeRequestsComponent.Factory

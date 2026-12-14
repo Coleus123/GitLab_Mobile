@@ -6,6 +6,7 @@ import com.example.project.feature.mergerequest.di.MergeRequestComponent
 import com.example.project.feature.mergerequests.di.MergeRequestsComponent
 import com.example.project.feature.project.di.ProjectComponent
 import com.example.project.feature.projects.di.ProjectsComponent
+import com.example.project.feature.startup.di.StartupComponent
 import com.example.project.feature.user.di.UserComponent
 import dagger.Module
 
@@ -17,5 +18,6 @@ import dagger.Module
     MainComponent::class,
     LoginComponent::class,
     MergeRequestComponent::class,
+    StartupComponent::class,
 ])
 interface AppModule

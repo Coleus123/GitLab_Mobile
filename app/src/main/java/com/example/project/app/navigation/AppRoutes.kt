@@ -34,4 +34,6 @@ object AppRoutes {
         val projectId: Long,
         val mergeRequestIid: Long,
     )
+    @Serializable
+    data object Startup
 }

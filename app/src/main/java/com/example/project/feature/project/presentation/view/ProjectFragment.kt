@@ -1,6 +1,8 @@
 package com.example.project.feature.project.presentation.view
 
 import android.content.Context
+import android.os.Bundle
+import android.view.View
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,17 +47,18 @@ class ProjectFragment : BaseFragment() {
 
     @Inject
     lateinit var viewModelFactory: ViewModelFactory
-
+    private var projectId: Long? = null
     private val viewModel: ProjectViewModel by viewModels { viewModelFactory }
-
-    private var projectId : Long? = null
-
     override fun onAttach(context: Context) {
         super.onAttach(context)
         requireNotNull((requireActivity().application as App).appComponent)
             .projectComponent()
             .create()
             .inject(this)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         projectId = findNavController()
             .getBackStackEntry<AppRoutes.Project>()
             .toRoute<AppRoutes.Project>()
@@ -65,22 +68,24 @@ class ProjectFragment : BaseFragment() {
     override fun Content() {
         val state by viewModel.state.collectAsStateWithLifecycle()
         LaunchedEffect(projectId) {
-            when (val id = projectId) {
-                null -> return@LaunchedEffect
-                else -> viewModel.onAction(ProjectUiAction.LoadProject(id))
-            }
+            viewModel.onAction(ProjectUiAction.LoadProject(requireNotNull(projectId)))
         }
-
         LaunchedEffect(state.effect) {
             when (state.effect) {
                 ProjectUiEffect.NavigateToMergeRequests -> {
-                    findNavController().navigate(AppRoutes.MergeRequests(projectId))
+                    val projectId = projectId ?: return@LaunchedEffect
+                    findNavController().navigate(
+                        AppRoutes.MergeRequests(projectId)
+                    )
                 }
                 null -> return@LaunchedEffect
             }
             viewModel.onAction(ProjectUiAction.EffectHandled)
         }
-        ProjectScreen(state = state, onAction = viewModel::onAction)
+        ProjectScreen(
+            state = state,
+            onAction = viewModel::onAction
+        )
     }
 }
 
