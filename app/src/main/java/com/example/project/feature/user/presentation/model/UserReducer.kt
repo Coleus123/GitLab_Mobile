@@ -7,17 +7,14 @@ object UserReducer {
         error = null,
     )
 
-    fun UserUiState.loaded(user: UserUiState) = copy(
+    fun UserUiState.loaded(user: UserUiModel) = copy(
         isLoading = false,
-        userName = user.userName,
-        name = user.name,
+        user = user,
         error = null,
     )
 
     fun UserUiState.failed(error: String) = copy(
         isLoading = false,
-        userName = "",
-        name = "",
         error = error,
     )
 }

@@ -14,13 +14,12 @@ class ProjectRepositoryImpl @Inject constructor(
 ) : ProjectRepository {
 
     override suspend fun getProject(projectId: Long): ProjectEntity {
-        val project = localDataSource.getProjectById(projectId)
-        return project?.let {
-            it.toEntity()
-        } ?: run {
-            val remoteProject = remoteDataSource.getProject(projectId).toEntity()
-            localDataSource.insertProject(remoteProject.toDbModel())
-            remoteProject
+        val project = try {
+            remoteDataSource.getProject(projectId).toEntity()
+        } catch (e: Exception) {
+            return localDataSource.getProjectById(projectId)?.toEntity() ?: throw e
         }
+        localDataSource.insertProject(project.toDbModel())
+        return project
     }
 }

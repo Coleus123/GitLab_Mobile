@@ -5,6 +5,8 @@ import com.example.project.feature.mergerequests.presentation.model.MergeRequest
 
 fun MergeRequestEntity.toUiModel(): MergeRequestUiModel = MergeRequestUiModel(
     id = id,
+    iid = iid,
+    projectId = projectId,
     title = title,
     state = state,
     sourceBranch = sourceBranch,

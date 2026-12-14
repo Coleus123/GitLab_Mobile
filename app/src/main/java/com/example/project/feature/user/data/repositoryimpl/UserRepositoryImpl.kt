@@ -12,13 +12,13 @@ class UserRepositoryImpl @Inject constructor(
     private val remoteDataSource: UserRemoteDataSource,
     private val localDataSource: UserDao,
 ) : UserRepository {
-    override suspend fun getUser(id: Long): UserEntity {
-        val localUser = localDataSource.getUserById(id)
-        if (localUser != null) {
-            return localUser.toEntity()
+    override suspend fun getUser(): UserEntity {
+        val user = try {
+            remoteDataSource.getUser().toEntity()
+        } catch (e: Exception) {
+            return localDataSource.getUser()?.toEntity() ?: throw e
         }
-        val remoteUser = remoteDataSource.getUser(id).toEntity()
-        localDataSource.insertUser(remoteUser.toDbModel())
-        return remoteUser
+        localDataSource.insertUser(user.toDbModel())
+        return user
     }
 }

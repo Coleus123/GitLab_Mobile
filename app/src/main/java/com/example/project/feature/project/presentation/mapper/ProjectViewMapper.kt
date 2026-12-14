@@ -10,7 +10,7 @@ fun ProjectEntity.toUiModel(): ProjectUiState = ProjectUiState(
     pathWithNamespace = pathWithNamespace,
     visibility = visibility,
     starCount = starCount,
-    lastActivityAt = lastActivityAt,
+    lastActivityAt = lastActivityAt?.substringBefore("T"),
     statistics = statistics?.toUiModel(),
 )
 

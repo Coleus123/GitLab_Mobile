@@ -1,30 +1,26 @@
 package com.example.project.feature.project.presentation.viewmodel
 
 import android.util.Log
-import com.example.project.core.BaseViewModel
-import com.example.project.core.launch
+import com.example.project.core.presentation.BaseViewModel
+import com.example.project.core.presentation.launch
 import com.example.project.feature.project.domain.repository.ProjectRepository
 import com.example.project.feature.project.presentation.mapper.toUiModel
 import com.example.project.feature.project.presentation.model.ProjectReducer.effectHandled
 import com.example.project.feature.project.presentation.model.ProjectReducer.failed
 import com.example.project.feature.project.presentation.model.ProjectReducer.finishLoad
-import com.example.project.feature.project.presentation.model.ProjectReducer.navigateToFiles
-import com.example.project.feature.project.presentation.model.ProjectReducer.navigateToIssues
 import com.example.project.feature.project.presentation.model.ProjectReducer.navigateToMergeRequests
-import com.example.project.feature.project.presentation.model.ProjectReducer.navigateToPipelines
 import com.example.project.feature.project.presentation.model.ProjectReducer.startLoad
 import com.example.project.feature.project.presentation.model.ProjectUiAction
 import com.example.project.feature.project.presentation.model.ProjectUiState
+import javax.inject.Inject
 
-class ProjectViewModel(private val remoteDataSource: ProjectRepository)
-    : BaseViewModel<ProjectUiState, ProjectUiAction>(ProjectUiState()) {
+class ProjectViewModel @Inject constructor(
+    private val remoteDataSource: ProjectRepository
+) : BaseViewModel<ProjectUiState, ProjectUiAction>(ProjectUiState()) {
 
     override fun onAction(action: ProjectUiAction){
         when(action) {
-            ProjectUiAction.OnFilesClicked -> onFilesClicked()
             ProjectUiAction.OnMergeRequestsClicked -> onMergeRequestsClicked()
-            ProjectUiAction.OnIssuesClicked -> onIssuesClicked()
-            ProjectUiAction.OnPipelinesClicked -> onPipelinesClicked()
             ProjectUiAction.EffectHandled -> effectHandled()
             is ProjectUiAction.LoadProject -> loadProject(action.projectId)
         }
@@ -38,27 +34,22 @@ class ProjectViewModel(private val remoteDataSource: ProjectRepository)
                 updateState { failed("Не удалось загрузить проект") }
             },
         ) {
-            updateState { startLoad() }
+            loading()
             val project = remoteDataSource.getProject(projectId).toUiModel()
-            updateState { finishLoad(project) }
+            loaded(project)
             Log.d(LOG_TAG, "Проект $projectId загружен")
         }
     }
 
-    private fun onFilesClicked(){
-        updateState { navigateToFiles() }
+    private fun loaded(projectUiState: ProjectUiState){
+        updateState { finishLoad(projectUiState) }
+    }
+    private fun loading(){
+        updateState { startLoad() }
     }
 
     private fun onMergeRequestsClicked(){
         updateState { navigateToMergeRequests() }
-    }
-
-    private fun onIssuesClicked(){
-        updateState{ navigateToIssues() }
-    }
-
-    private fun onPipelinesClicked(){
-        updateState { navigateToPipelines() }
     }
 
     private fun effectHandled(){

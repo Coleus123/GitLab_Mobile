@@ -1,9 +1,9 @@
 package com.example.project.feature.project.data.mapper
 
-import com.example.project.feature.project.data.model.ProjectDto
-import com.example.project.feature.project.data.model.ProjectStatisticsDto
 import com.example.project.feature.project.data.model.local.ProjectDbModel
 import com.example.project.feature.project.data.model.local.ProjectStatisticsDbModel
+import com.example.project.feature.project.data.model.remote.ProjectDto
+import com.example.project.feature.project.data.model.remote.ProjectStatisticsDto
 import com.example.project.feature.project.domain.entity.ProjectEntity
 import com.example.project.feature.project.domain.entity.ProjectStatisticsEntity
 

@@ -1,7 +1,7 @@
 package com.example.project.feature.projects.presentation.model
 
-import com.example.project.core.UiAction
-import com.example.project.core.UiState
+import com.example.project.core.presentation.UiAction
+import com.example.project.core.presentation.UiState
 
 data class ProjectsUiState(
     val projects: List<ProjectUiModel> = emptyList(),

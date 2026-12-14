@@ -1,20 +1,14 @@
 package com.example.project.core.network
 
 import okhttp3.Interceptor
-import okhttp3.Request
 import okhttp3.Response
 
-class ApiKeyInterceptor(private val apiKey: String) : Interceptor {
+class ApiKeyInterceptor(private val token: String) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
-        val original: Request = chain.request()
-        val url = original.url.newBuilder()
-            .addQueryParameter("key", apiKey)
+        val original = chain.request()
+        val newRequest = original.newBuilder()
+            .header("PRIVATE-TOKEN", token)
             .build()
-        return chain.proceed(original
-            .newBuilder()
-            .url(url)
-            .build()
-        )
+        return chain.proceed(newRequest)
     }
-
 }

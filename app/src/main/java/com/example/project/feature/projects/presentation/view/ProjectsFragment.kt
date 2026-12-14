@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
@@ -24,10 +25,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.fragment.findNavController
 import com.example.project.R
-import com.example.project.app.App
-import com.example.project.core.BaseFragment
-import com.example.project.feature.projects.di.ProjectsViewModelFactory
+import com.example.project.app.navigation.AppRoutes
+import com.example.project.app.ui.App
+import com.example.project.core.di.viewmodel.ViewModelFactory
+import com.example.project.core.presentation.BaseFragment
 import com.example.project.feature.projects.presentation.model.ProjectUiModel
 import com.example.project.feature.projects.presentation.model.ProjectsUiAction
 import com.example.project.feature.projects.presentation.model.ProjectsUiEffect
@@ -35,12 +38,10 @@ import com.example.project.feature.projects.presentation.model.ProjectsUiState
 import com.example.project.feature.projects.presentation.viewmodel.ProjectsViewModel
 import javax.inject.Inject
 
-class ProjectsFragment(
-    private val onNavigateToProject: (Long) -> Unit
-) : BaseFragment() {
+class ProjectsFragment : BaseFragment() {
 
     @Inject
-    lateinit var viewModelFactory: ProjectsViewModelFactory
+    lateinit var viewModelFactory: ViewModelFactory
 
     private val viewModel: ProjectsViewModel by viewModels { viewModelFactory }
 
@@ -63,7 +64,7 @@ class ProjectsFragment(
         LaunchedEffect(state.effect) {
             when (val effect = state.effect) {
                 is ProjectsUiEffect.NavigateToProject -> {
-                    onNavigateToProject(effect.projectId)
+                    findNavController().navigate(AppRoutes.Project(effect.projectId))
                     viewModel.onAction(ProjectsUiAction.EffectHandled)
                 }
 
@@ -82,6 +83,7 @@ private fun ProjectsScreen(
     Surface(
         modifier = Modifier
             .fillMaxSize()
+            .safeDrawingPadding()
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
@@ -147,7 +149,7 @@ private fun ProjectRow(
                     project.title
                 )
                 Text(
-                    project.subtitle
+                    project.description ?: ""
                 )
             }
         }
@@ -161,7 +163,7 @@ private fun ProjectsRowPreview() {
         project = ProjectUiModel(
             id = 1,
             title = stringResource(R.string.preview_project_title),
-            subtitle = stringResource(R.string.preview_project_subtitle),
+            description = stringResource(R.string.preview_project_subtitle),
         ),
         onClick = {},
     )
@@ -176,12 +178,12 @@ private fun ProjectsScreenPreview() {
                 ProjectUiModel(
                     id = 1,
                     title = stringResource(R.string.preview_project_title),
-                    subtitle = stringResource(R.string.preview_project_subtitle)
+                    description = stringResource(R.string.preview_project_subtitle)
                 ),
                 ProjectUiModel(
                     id = 2,
                     title = stringResource(R.string.preview_long_project_title),
-                    subtitle = stringResource(R.string.preview_long_project_subtitle)
+                    description = stringResource(R.string.preview_long_project_subtitle)
                 )
             )
         )
