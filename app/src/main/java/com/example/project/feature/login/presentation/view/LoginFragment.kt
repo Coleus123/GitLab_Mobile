@@ -23,10 +23,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.fragment.findNavController
 import com.example.project.R
 import com.example.project.app.navigation.AppRoutes
-import com.example.project.app.ui.App
+import com.example.project.app.ui.MainActivity
 import com.example.project.core.di.viewmodel.ViewModelFactory
 import com.example.project.core.presentation.BaseFragment
 import com.example.project.feature.login.presentation.model.LoginUiAction
@@ -42,10 +41,11 @@ class LoginFragment : BaseFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        requireNotNull((requireActivity().application as App).appComponent)
+        requireNotNull((requireActivity() as MainActivity).activityComponent)
             .loginComponent()
             .create()
             .inject(this)
+
     }
     @Composable
     override fun Content() {
@@ -54,11 +54,7 @@ class LoginFragment : BaseFragment() {
         LaunchedEffect(state.effect) {
             when (state.effect) {
                 LoginUiEffect.NavigateToMain -> {
-                    findNavController().navigate(AppRoutes.MainGraph){
-                        popUpTo(AppRoutes.AuthGraph){
-                            inclusive = true
-                        }
-                    }
+                    appNavigator.navigateRoot(AppRoutes.Main.main())
                 }
                 null -> return@LaunchedEffect
             }

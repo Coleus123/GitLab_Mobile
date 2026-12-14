@@ -1,8 +1,6 @@
 package com.example.project.feature.project.presentation.view
 
 import android.content.Context
-import android.os.Bundle
-import android.view.View
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,11 +26,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.fragment.findNavController
-import androidx.navigation.toRoute
 import com.example.project.R
 import com.example.project.app.navigation.AppRoutes
-import com.example.project.app.ui.App
+import com.example.project.app.ui.MainActivity
 import com.example.project.core.di.viewmodel.ViewModelFactory
 import com.example.project.core.presentation.BaseFragment
 import com.example.project.feature.project.presentation.model.ProjectStatisticsUiModel
@@ -47,37 +43,28 @@ class ProjectFragment : BaseFragment() {
 
     @Inject
     lateinit var viewModelFactory: ViewModelFactory
-    private var projectId: Long? = null
+    private val projectId: Long by lazy { requireNotNull(arguments).getLong(AppRoutes.PROJECT_ID) }
     private val viewModel: ProjectViewModel by viewModels { viewModelFactory }
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        requireNotNull((requireActivity().application as App).appComponent)
+        requireNotNull((requireActivity() as MainActivity).activityComponent)
             .projectComponent()
             .create()
             .inject(this)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        projectId = findNavController()
-            .getBackStackEntry<AppRoutes.Project>()
-            .toRoute<AppRoutes.Project>()
-            .projectId
-    }
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsStateWithLifecycle()
         LaunchedEffect(projectId) {
-            viewModel.onAction(ProjectUiAction.LoadProject(requireNotNull(projectId)))
+            viewModel.onAction(ProjectUiAction.LoadProject(projectId))
         }
         LaunchedEffect(state.effect) {
             when (state.effect) {
                 ProjectUiEffect.NavigateToMergeRequests -> {
-                    val projectId = projectId ?: return@LaunchedEffect
-                    findNavController().navigate(
-                        AppRoutes.MergeRequests(projectId)
-                    )
+                    appNavigator.navigate(AppRoutes.Main.mergeRequests(projectId))
                 }
+
                 null -> return@LaunchedEffect
             }
             viewModel.onAction(ProjectUiAction.EffectHandled)
@@ -101,11 +88,13 @@ private fun ProjectScreen(
                     CircularProgressIndicator()
                 }
             }
+
             !state.error.isNullOrBlank() -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(stringResource(R.string.error, state.error))
                 }
             }
+
             state.name.isNotEmpty() -> {
                 ProjectContent(state = state, onAction = onAction)
             }
@@ -160,17 +149,26 @@ private fun ProjectContent(
                         value = state.visibility,
                     )
                 }
-                LabeledValue(label = stringResource(R.string.project_stars), value = state.starCount.toString())
+                LabeledValue(
+                    label = stringResource(R.string.project_stars),
+                    value = state.starCount.toString()
+                )
             }
         }
         if (!state.lastActivityAt.isNullOrBlank()) {
             item {
-                LabeledValue(label = stringResource(R.string.project_last_activity), value = state.lastActivityAt)
+                LabeledValue(
+                    label = stringResource(R.string.project_last_activity),
+                    value = state.lastActivityAt
+                )
             }
         }
         state.statistics?.let { stats ->
             item {
-                LabeledValue(label = stringResource(R.string.project_commits), value = stats.commitCount.toString())
+                LabeledValue(
+                    label = stringResource(R.string.project_commits),
+                    value = stats.commitCount.toString()
+                )
             }
         }
         item {
